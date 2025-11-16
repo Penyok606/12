@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Продаж промислових товарів</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <a href="/">Головна</a>
+      <a href="/products">Товари</a>
+      <a href="/cart">Кошик</a>
+      <% if (user) { %>
+        <a href="/profile">Профіль</a>
+        <% if (user.role === 'admin') { %>
+          <a href="/admin">Адмін-панель</a>
+        <% } %>
+        <a href="/logout">Вийти</a>
+      <% } else { %>
+        <a href="/login">Увійти</a>
+        <a href="/register">Реєстрація</a>
+      <% } %>
+    </nav>
+  </header>
+  <main>
+    <%- body %>
+  </main>
+  <script src="/js/script.js"></script>
+</body>
+</html>
